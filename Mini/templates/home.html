@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+
+{% block title %}Profil — MiniShop{% endblock %}
+
+{% block content %}
+{% load bootstrap5 %}
+{% bootstrap_messages %}
+
+<div class="container" style="display: block; justify-content: space-around;">
+  <div class="row">
+    {% for i in products_list %}
+      <div class="col-6 col-md-3 mb-4">
+        <div class="card" style="width: 18rem;">
+          <!-- Rasm + nom + narx — link bilan -->
+          <a href="{% url 'product_detail' i.id %}" class="text-decoration-none text-dark">
+            <img src="{{ i.image.url }}" class="card-img-top" alt="{{ i.name }}">
+            <div class="card-body">
+              <h5 class="card-title">{{ i.name }}</h5>
+              <p class="card-text text-success fw-bold mb-2">{{ i.price }} so'm</p>
+            </div>
+          </a>
+
+          <!-- "Savatga qo'shish" tugmasi — ALOHIDA, link emas -->
+            <div class="card-body pt-0">
+            {% if i.id in cart_product_ids %}
+              <!-- Agar savatda bo'lsa -->
+              <div class="d-flex align-items-center justify-content-center gap-2">
+                <a href="{% url 'remove_from_cart' i.id %}" class="btn btn-outline-secondary btn-sm">−</a>
+                <span class="fw-bold">1</span>  <!-- Soddalik uchun: doim 1 deb ko'rsatamiz -->
+                <a href="{% url 'add_to_cart' i.id %}" class="btn btn-outline-secondary btn-sm">+</a>
+              </div>
+            {% else %}
+              <!-- Agar savatda bo'lmasa -->
+              <a href="{% url 'add_to_cart' i.id %}" class="btn btn-primary w-100">Savatga qo'shish</a>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+</body>
+</html>
+{% endblock %}

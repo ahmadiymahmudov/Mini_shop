@@ -1,0 +1,68 @@
+<!-- templates/my_orders.html -->
+{% extends 'base.html' %}
+{% block title %}Buyurtmalarim — MiniShop{% endblock %}
+
+{% block content %}
+<h3><i class="fas fa-box me-2"></i> Buyurtmalarim</h3>
+
+{% if orders %}
+  {% for order in orders %}
+  <div class="card mb-4 shadow-sm">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="mb-0">Buyurtma #{{ order.id }}</h5>
+      <div class="text-end">
+        <div class="h5 text-success mb-0">{{ order.total }} so'm</div>
+        <span class="badge bg-{{ order.get_status_badge }}">{{ order.get_status_display }}</span>
+      </div>
+    </div>
+    <div class="card-body">
+      <p class="text-muted mb-2">
+        <i class="fas fa-clock me-1"></i> {{ order.created_at|date:"d.m.Y H:i" }}
+      </p>
+
+      <!-- Mahsulotlar ro'yxati -->
+      <div class="row g-3">
+        {% for item in order.items.all %}
+        <div class="col-md-6">
+          <div class="d-flex">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" width="60" class="rounded me-3" alt="{{ item.product.name }}">
+            {% else %}
+              <div class="bg-light d-flex align-items-center justify-content-center me-3" style="width: 60px; height: 60px;">
+                <i class="fas fa-box text-muted"></i>
+              </div>
+            {% endif %}
+            <div>
+              <h6 class="mb-1">{{ item.product.name }}</h6>
+              <p class="mb-1">
+                <small class="text-muted">{{ item.quantity }} dona × {{ item.product.price }} so'm</small>
+              </p>
+              <p class="mb-0">
+                <strong>Jami: {{ item.get_total_price }} so'm</strong>
+              </p>
+              <p class="mb-0">
+                <small class="text-muted">Sotuvchi: {{ item.product.seller.username }}</small>
+              </p>
+            </div>
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+
+      <!-- Yetkazib berish manzili (ixtiyoriy) -->
+      {% if order.user.address %}
+        <div class="mt-3 pt-3 border-top">
+          <p class="mb-0"><strong>Manzil:</strong> {{ order.user.address }}</p>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <div class="text-center py-5">
+    <i class="fas fa-box fs-1 text-muted mb-3"></i>
+    <h5>Siz hali hech qanday buyurtma bermagansiz.</h5>
+    <a href="{% url 'home' %}" class="btn btn-primary mt-2">Do'konga o'tish</a>
+  </div>
+{% endif %}
+{% endblock %}

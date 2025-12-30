@@ -1,0 +1,67 @@
+<!-- templates/cart.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h3><i class="fas fa-shopping-cart me-2"></i> Savat</h3>
+
+{% if items %}
+<div class="table-responsive">
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Rasm</th>
+        <th>Mahsulot</th>
+        <th>Narxi</th>
+        <th>Miqdor</th>
+        <th>Jami</th>
+        <th>Sotuvchi</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+      <tr>
+        <td>
+          {% if item.product.image %}
+            <img src="{{ item.product.image.url }}" width="50" class="rounded" alt="{{ item.product.name }}">
+          {% else %}
+            <span class="text-muted">–</span>
+          {% endif %}
+        </td>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.product.price }} so'm</td>
+        <td>
+          <!-- ✅ Yangi: miqdorni o'zgartirish tugmalari -->
+          <div class="d-flex align-items-center gap-2">
+            <a href="{% url 'remove_from_cart' item.product.id %}" class="btn btn-sm btn-outline-secondary">−</a>
+            <span class="fw-bold">{{ item.quantity }}</span>
+            <a href="{% url 'add_to_cart' item.product.id %}" class="btn btn-sm btn-outline-secondary">+</a>
+          </div>
+        </td>
+        <td>{{ item.total_sum }} so'm</td>
+        <td>
+          {{ item.product.seller.username }}<br>
+          {% if item.product.seller.telefon %}
+            <small class="text-muted">📞 {{ item.product.seller.telefon }}</small>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      <tr>
+        <td colspan="4" class="text-end fw-bold">Umumiy summa:</td>
+        <td colspan="2" class="fw-bold text-success">{{ total_sum }} so'm</td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+<a href="{% url 'checkout' %}" class="btn btn-success w-100">✅ Buyurtma berish</a>
+
+{% else %}
+<div class="text-center py-5">
+  <i class="fas fa-shopping-cart fs-1 text-muted mb-3"></i>
+  <h5>Savatingiz bo'sh</h5>
+  <a href="{% url 'home' %}" class="btn btn-primary">Do'konga qaytish</a>
+</div>
+{% endif %}
+{% endblock %}

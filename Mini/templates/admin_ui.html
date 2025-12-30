@@ -1,0 +1,126 @@
+<!-- templates/profile.html -->
+{% extends 'base.html' %}
+
+{% block title %}Profil — MiniShop{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-user-circle text-primary me-2"></i> Profil</h2>
+    <a href="{% url 'home' %}" class="btn btn-outline-secondary btn-sm">🏠 Do'konga qaytish</a>
+</div>
+
+<!-- Foydalanuvchi ma'lumotlari -->
+<div class="card mb-4 shadow-sm">
+    <div class="card-header bg-primary text-white">
+        <h5 class="mb-0"><i class="fas fa-user me-2"></i> Shaxsiy ma'lumotlar</h5>
+    </div>
+    <div class="card-body">
+            <div class="row">
+            <div class="col-md-6">
+                <p><strong>Foydalanuvchi:</strong> {{ current_user.username }}</p>
+                <p><strong>Ism (first name):</strong> {{ current_user.first_name|default:"Ko'rsatilmagan" }}</p>
+                <p><strong>Familiya (last name):</strong> {{ current_user.last_name|default:"Ko'rsatilmagan" }}</p>
+            </div>
+            <div class="col-md-6">
+                <p><strong>Email:</strong> {{ current_user.email|default:"Ko'rsatilmagan" }}</p>
+                <p><strong>Telefon:</strong> {{ current_user.phone_number|default:"Ko'rsatilmagan" }}</p>
+                <p><strong>Ro'yxatdan o'tgan:</strong> {{ current_user.date_joined|date:"d.m.Y" }}</p>
+            </div>
+        </div>
+        <p class="mt-2">
+            <strong>Sotuvchi:</strong> 
+            {% if user.is_seller %}
+                <span class="badge bg-success">Ha</span>
+            {% else %}
+                <span class="badge bg-secondary">Yo'q</span>
+            {% endif %}
+        </p>
+    </div>
+</div>
+
+<!-- Bo'limlar ro'yxati -->
+<h4 class="mb-3"><i class="fas fa-cog me-2 text-muted"></i> Boshqaruv bo'limlari</h4>
+
+<div class="row g-3">
+    <div class="col-md-6 col-lg-4">
+        <a href="{% url 'my_orders' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="card-body text-center">
+                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 d-inline-block mb-2">
+                        <i class="fas fa-box fa-2x text-primary"></i>
+                    </div>
+                    <h6 class="card-title">Buyurtmalarim</h6>
+                    <p class="text-muted small">Siz bergan buyurtmalarni ko'rish</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    <!-- Yoqtirganlar -->
+    <div class="col-md-6 col-lg-4">
+        <a href="{% url 'wishlist' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="card-body text-center">
+                    <div class="bg-danger bg-opacity-10 rounded-circle p-3 d-inline-block mb-2">
+                        <i class="fas fa-heart fa-2x text-danger"></i>
+                    </div>
+                    <h6 class="card-title">Yoqtirganlarim</h6>
+                    <p class="text-muted small">Sevimli mahsulotlaringiz</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6 col-lg-4">
+        <a href="" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="card-body text-center">
+                    <div class="bg-secondary bg-opacity-10 rounded-circle p-3 d-inline-block mb-2">
+                        <i class="fas fa-cog fa-2x text-secondary"></i>
+                    </div>
+                    <h6 class="card-title">Sozlamalar</h6>
+                    <p class="text-muted small">Shaxsiy sozlamalarni boshqarish</p>
+                </div>
+            </div>
+        </a>
+    </div>
+
+    <!-- Sotuvchi bo'lish -->
+    {% if not user.is_seller %}
+    <div class="col-md-6 col-lg-4">
+        <a href="{% url 'add_product' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="card-body text-center">
+                    <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-2">
+                        <i class="fas fa-store fa-2x text-success"></i>
+                    </div>
+                    <h6 class="card-title">Sotuvchi bo'lish</h6>
+                    <p class="text-muted small">O'z mahsulotingizni soting</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+    {% if user.role == 'admin' %}
+    <div class="col-md-6 col-lg-4">
+        <a href="{% url 'add_product' %}" class="text-decoration-none">
+            <div class="card h-100 border-0 shadow-sm hover-shadow">
+                <div class="card-body text-center">
+                    <div class="bg-success bg-opacity-10 rounded-circle p-3 d-inline-block mb-2">
+                        <i class="fas fa-store fa-2x text-success"></i>
+                    </div>
+                    <h6 class="card-title">Sotuvchi bo'lish</h6>
+                    <p class="text-muted small">O'z mahsulotingizni soting</p>
+                </div>
+            </div>
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+<style>
+.hover-shadow:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    transform: translateY(-2px);
+}
+</style>
+{% endblock %}
