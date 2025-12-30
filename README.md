@@ -1,2 +1,1 @@
-# Mini_shop
-This is mini shop , you can buy any product on this shopping
+Bu loyiha Django + Template + Bootstrap + Auth + Cart logikasi + Telegram Integratsiyasini o‘z ichiga oladi. User mahsulotlarni ko‘radi, savatchaga qo‘shadi, keyin "Sotib olish" tugmasini bosganda — barcha mahsulotlar Telegram guruhiga bitta xabar ko‘rinishida jo‘natiladi.
